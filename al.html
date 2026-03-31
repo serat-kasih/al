@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alif's Mental Health Oasis | Level 24</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --card: #1a1a1a;
+            --text: #e0e0e0;
+            --happy: #f1c40f;
+            --sad: #3498db;
+            --thankful: #2ecc71;
+            --angry: #e74c3c;
+            --anxiety: #9b59b6;
+            --lonely: #95a5a6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--dark); color: var(--text); line-height: 1.6; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+            url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2000') center/cover;
+        }
+        .hero h1 { font-size: 3.2rem; color: var(--gold); letter-spacing: 5px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+        .hero p.name { font-size: 1.5rem; letter-spacing: 8px; text-transform: uppercase; margin-top: 10px; color: #fff; }
+        .passed-msg { margin-top: 30px; font-size: 1.1rem; color: #aaa; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; }
+
+        /* --- STATS SECTION --- */
+        .stats-container { padding: 80px 20px; background: #0f0f0f; text-align: center; }
+        .stats-grid { max-width: 600px; margin: 0 auto; text-align: left; }
+        .stat-item { margin-bottom: 25px; }
+        .bar-bg { width: 100%; height: 12px; background: #222; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #b8860b, var(--gold)); border-radius: 10px; transition: 2s ease-in-out; }
+
+        /* --- BOTTLE SECTION --- */
+        .bottle-section { padding: 80px 20px; text-align: center; }
+        .bottle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; max-width: 1000px; margin: 40px auto; }
+        .bottle { 
+            height: 120px; border-radius: 20px; display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; transition: 0.4s; font-weight: bold; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .bottle:hover { transform: translateY(-12px) scale(1.05); filter: brightness(1.1); box-shadow: 0 15px 30px rgba(0,0,0,0.6); }
+        .happy { background: var(--happy); color: #000; }
+        .sad { background: var(--sad); }
+        .thankful { background: var(--thankful); }
+        .angry { background: var(--angry); }
+        .anxiety { background: var(--anxiety); }
+        .lonely { background: var(--lonely); }
+
+        /* --- DIARY SECTION --- */
+        .diary-section { padding: 80px 20px; background: #080808; }
+        .diary-wrapper { max-width: 700px; margin: 0 auto; background: var(--card); padding: 35px; border-radius: 25px; border: 1px solid #333; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .guide-box { background: rgba(212, 175, 55, 0.1); border-radius: 15px; padding: 20px; margin-bottom: 25px; text-align: center; border: 1px dashed var(--gold); }
+        input, textarea { width: 100%; background: #0d0d0d; border: 1px solid #333; color: #fff; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 1rem; }
+        textarea { height: 150px; resize: none; }
+        .btn-gold { background: var(--gold); color: #000; border: none; padding: 15px 30px; border-radius: 12px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s; }
+        .btn-gold:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 40px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+        .memory-card { background: var(--card); padding: 25px; border-radius: 20px; border-top: 5px solid var(--gold); position: relative; animation: slideUp 0.5s ease; }
+        .delete-btn { position: absolute; top: 15px; right: 15px; color: #ff4d4d; cursor: pointer; font-size: 1.3rem; }
+
+        /* --- MODAL --- */
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
+        .modal-content { background: var(--card); padding: 45px; border-radius: 30px; max-width: 500px; width: 90%; text-align: center; border: 2px solid var(--gold); }
+        #msgText { font-size: 1.35rem; font-style: italic; line-height: 1.8; color: #fff; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div>
+            <p style="color:var(--gold); font-weight:bold; letter-spacing: 2px;">THE START OF V24</p>
+            <h1>HAPPY BIRTHDAY!</h1>
+            <p class="name">Alif Putra Rahadian</p>
+            <div class="passed-msg">
+                Selamat ulang tahun yang ke-24!  <br>
+                Selamat datang di umur di mana kamu mulai mikir, 'Ini badan kok bunyi kretak-kretak pas bangun tidur ya?' Semangat jomponya wkwk!
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-container">
+        <h2 style="color:var(--gold); margin-bottom:40px; font-size:2rem;">CHARACTER STATS: LEVEL 24</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <p>😊 Happiness Level: 100% (Stay Positive!)</p>
+                <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-item">
+                <p>🧠 Despro Level: 99% (Stay Cool!)</p>
+                <div class="bar-bg"><div class="bar-fill" style="width: 99%;"></div></div>
+            </div>
+            <div class="stat-item">
+                <p>💰 Mental Health: 75% (Puyeng agaknya haha)</p>
+                <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="stat-item">
+                <p>🦴 Jompo Level: 45% (Butuh Salonpas Dikit)</p>
+                <div class="bar-bg"><div class="bar-fill" style="width: 45%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottle-section">
+        <h2 style="color:var(--gold); margin-bottom:10px;">Emergency Vibe Check 🍾</h2>
+        <p>Pilih botol sesuai 'cuaca' hatimu sekarang, Lif.</p>
+        <div class="bottle-grid">
+            <div class="bottle happy" onclick="openBottle('happy')">Happy 😊</div>
+            <div class="bottle sad" onclick="openBottle('sad')">Sad 😢</div>
+            <div class="bottle thankful" onclick="openBottle('thankful')">Thankful 🙏</div>
+            <div class="bottle angry" onclick="openBottle('angry')">Angry 🔥</div>
+            <div class="bottle anxiety" onclick="openBottle('anxiety')">Anxiety 😰</div>
+            <div class="bottle lonely" onclick="openBottle('lonely')">Lonely ☁️</div>
+        </div>
+    </section>
+
+    <section class="diary-section">
+        <h2 style="color:var(--gold); text-align:center; margin-bottom:40px;">📓 Alif's Mental Health Tracker</h2>
+        <div class="diary-wrapper">
+            <div class="guide-box">
+                <strong style="color:var(--gold)">Bimbingan Menulis Hari Ini:</strong><br>
+                <span id="guideText" style="font-size:1.1rem;">Apa hal terkecil yang bikin kamu bangga sama diri sendiri tadi?</span>
+            </div>
+            <input type="text" id="dTitle" placeholder="Judul Hari Ini (Contoh: Hari ke-1 / Mood Baik)">
+            <textarea id="dContent" placeholder="Keluarin semua isi pikiranmu di sini, Lif. Bebas, nggak ada yang nge-judge!"></textarea>
+            <button class="btn-gold" onclick="saveDiary()">Simpan ke Brankas Memori</button>
+        </div>
+        <div class="memory-grid" id="memoryList"></div>
+    </section>
+
+    <div id="msgModal" class="modal">
+        <div class="modal-content">
+            <p id="msgText"></p>
+            <button class="btn-gold" style="width:auto; margin-top:30px;" onclick="closeModal()">Sip, Noted!</button>
+        </div>
+    </div>
+
+    <script>
+        // --- PESAN BOTOL: PSIKOLOGI + LUCU (Diperbanyak & Logika Random Diperbaiki) ---
+        const data = {
+            happy: [
+                "Simpan energi ini, Lip! Kamu pantes dapetin semua tawa hari ini.",
+                "Kebahagiaanmu itu menular, jangan lupa bagi-bagi lewat senyuman ya!",
+                "Level endorphin hari ini: OVERLOAD! Gas pol terus, Lip!",
+                "Inget momen ini. Biar kalau lagi low, kamu tau rasanya jadi raja dunia.",
+                "Kamu lagi mode 'Super Alif ba ta sa' ya? Keren banget!",
+                "Jangan lupa makan enak hari ini, traktiran diri sendiri itu wajib! meski bablas self reward tiap hari wkwk",
+                "Hari ini duniamu, yang lain cuma ngontrak wkwk.",
+                "Pancaran aura positifmu mengalahkan lampu neon wlwl!"
+            ],
+            sad: [
+                "Nggak apa-apa Lip, nangis itu cuma cara tubuh buat nge-flush stress. Lagian nangis nggak bikin km jd bisa melahirkan kok hehe",
+                "Awan juga butuh hujan biar bisa liat pelangi. Sedihmu hari ini cuma bensin buat bahagia besok.",
+                "Kamu udah hebat banget bisa bertahan sampe sejauh ini.",
+                "Sedih itu manusiawi, Lip. Jangan dipaksa tegar terus, kamu bukan beton cor-coran.",
+                "Makan es krim atau martabak gih. Serotonin instan itu nyata!",
+                "Kadang istirahat itu bentuk produktivitas yang paling baik. Tidur aja dulu biar jd putra tdr hehe.",
+                "Besok matahari terbit lagi, masalah hari ini biarin ikut tenggelam bareng matahari.",
+                "Satu-satunya hal yang boleh sedih hari ini cuma angin, kamu jangan!"
+            ],
+            thankful: [
+                "Mantap! Bersyukur itu skincare paling murah buat jiwa.",
+                "Terima kasih sudah bertahan dan jadi Alif yang sekarang. Kamu keren kok!",
+                "Hal-hal kecil yang kita syukuri hari ini bakal jadi keajaiban besar besok.",
+                "Coba liat cermin, ada satu orang hebat yang harus kamu kasih ucapan terima kasih: DIRIMU SENDIRI.",
+                "Alhamdulillah, masih bisa hidup hari ini Allah baik banget ya",
+                "Bersyukur itu magnet rezeki. Siap-siap dapet kejutan baik ya!",
+                "Masih bisa napas gratis aja udah berkah luar biasa.",
+                "Kesehatan itu mahkota yang cuma bisa diliat orang sakit. Syukurin badan sehatmu!"
+            ],
+            angry: [
+                "Tarik napas... 1.. 2.. 3.. Bayangin orang yang bikin kamu marah lagi pake daster balapan lari di sawah. Lucu kan? Jangan marah lagi ya.",
+                "Marah itu wajar, tapi jangan biarkan amarah yang nyetir kamu. Kamu itu pilotnya, bukan penumpangnya.",
+                "Pukul bantal sepuasnya Lif, asal jangan pukul tembok. mahal beli semen wkwk.",
+                "Minum air putih dingin dulu. Marah itu butuh energi, mending energinya buat push rank.",
+                "Chill, Lip. Marah-marah cepet bikin keriput lho!",
+                "Marah boleh, dendam jangan. Capek bawanya, mending bawa martabak.",
+                "Emosi itu kayak kentut, kalau ditahan sakit, kalau dikeluarin harus hati-hati tempatnya.",
+                "Ingat, marah ke orang bodoh itu cuma bikin kita jadi satu level sama mereka."
+            ],
+            anxiety: [
+                "Tenang Lif, 90% hal yang kamu khawatirin itu nggak bakal kejadian. Sisanya? Kamu pasti bisa handle.",
+                "Tarik napas dalam... buang pelan... Kamu aman di sini, sekarang, detik ini.",
+                "Overthinking itu kayak kursi goyang. Bikin kamu gerak terus tapi nggak bawa kemana-mana. Turun yuk!",
+                "Fokus ke satu hal kecil aja dulu. Nggak usah dipikirin semuanya sekaligus, pusing!",
+                "Kamu bukan peramal, jadi nggak perlu nebak-nebak masa depan yang belum tentu buruk.",
+                "Satu per satu, Lip. Gajah aja kalau dimakan harus dipotong kecil-kecil.",
+                "Jangan biarkan pikiranmu jadi tempat paling bahaya buat kamu sendiri. Yuk santai dulu.",
+                "Dunia nggak bakal kiamat cuma gara-gara satu kesalahan hari ini. Trust me."
+            ],
+            lonely: [
+                "Kesepian itu cuma sinyal kalau kamu butuh koneksi, bukan berarti kamu nggak punya siapa-siapa.",
+                "Lagi sepi? Chat temen lama atau dengerin podcast komedi. Atau ajak ngobrol saya lagi juga boleh!",
+                "Waktu sendiri itu waktu terbaik buat 'update software' diri sendiri. Manfaatin, Lif!",
+                "Ingat, ada banyak orang yang sayang sama kamu. Mereka cuma lagi nggak di deketmu aja detik ini.",
+                "Sendiri itu keren, asal jangan kesepian di tengah keramaian aja. Semangat, Bro!",
+                "Kalau sepi, coba dengerin lagu favorit paling kenceng (pake headset ya biar nggak diprotes tetangga).",
+                "Nikmatin waktu sama diri sendiri, kamu itu temen ngobrol yang asik kok sebenarnya.",
+                "Ingat, bulan juga sendiri tapi dia tetep bersinar paling terang di malem hari."
+            ]
+        };
+
+        function openBottle(type) {
+            const list = data[type];
+            // Logika random diperbaiki agar selalu sesuai jumlah pesan yang tersedia
+            const index = Math.floor(Math.random() * list.length);
+            const msg = list[index];
+            
+            document.getElementById('msgText').innerText = `"${msg}"`;
+            document.getElementById('msgModal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('msgModal').style.display = 'none'; }
+
+        // --- DIARY SYSTEM ---
+        let entries = JSON.parse(localStorage.getItem('alif_mental_diary')) || [];
+        function saveDiary() {
+            const t = document.getElementById('dTitle').value;
+            const c = document.getElementById('dContent').value;
+            if(!t || !c) return alert("Lif, jangan dikosongin ya. Keluarin aja semuanya di sini!");
+            entries.unshift({ t, c, date: new Date().toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long'}), id: Date.now() });
+            localStorage.setItem('alif_mental_diary', JSON.stringify(entries));
+            location.reload();
+        }
+
+        function render() {
+            const list = document.getElementById('memoryList');
+            entries.forEach(e => {
+                list.innerHTML += `<div class="memory-card"><span class="delete-btn" onclick="del(${e.id})">×</span><small>${e.date}</small><h4>${e.t}</h4><p>${e.c}</p></div>`;
+            });
+        }
+        function del(id) {
+            if(confirm("Hapus catatan ini, Lif?")) {
+                entries = entries.filter(e => e.id !== id);
+                localStorage.setItem('alif_mental_diary', JSON.stringify(entries));
+                location.reload();
+            }
+        }
+
+        const prompts = [
+            "Apa satu hal kecil yang bikin kamu senyum hari ini?",
+            "Kalau rasa lelahmu punya warna, warna apa itu dan kenapa?",
+            "Tulis satu kelebihanmu yang paling kamu banggain!",
+            "Apa hal yang paling kamu syukuri saat bangun tidur tadi?",
+            "Kalau kamu bisa bilang 'Terima Kasih' ke dirimu sendiri, kamu mau bilang apa?",
+            "Lagu apa yang paling pas nemenin suasana hatimu sekarang?"
+        ];
+        setInterval(() => { document.getElementById('guideText').innerText = prompts[Math.floor(Math.random()*prompts.length)]; }, 5000);
+
+        render();
+    </script>
+</body>
+</html>
